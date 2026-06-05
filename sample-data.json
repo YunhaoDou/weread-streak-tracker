@@ -1,0 +1,482 @@
+{
+  "daily_stats": {
+    "2025-12-10": {
+      "minutes": 39,
+      "books_read": 1
+    },
+    "2025-12-12": {
+      "minutes": 143,
+      "books_read": 1
+    },
+    "2025-12-13": {
+      "minutes": 46,
+      "books_read": 1
+    },
+    "2025-12-14": {
+      "minutes": 33,
+      "books_read": 2
+    },
+    "2025-12-15": {
+      "minutes": 132,
+      "books_read": 1
+    },
+    "2025-12-16": {
+      "minutes": 75,
+      "books_read": 2
+    },
+    "2025-12-18": {
+      "minutes": 10,
+      "books_read": 2
+    },
+    "2025-12-19": {
+      "minutes": 8,
+      "books_read": 1
+    },
+    "2025-12-21": {
+      "minutes": 132,
+      "books_read": 2
+    },
+    "2025-12-22": {
+      "minutes": 19,
+      "books_read": 2
+    },
+    "2025-12-26": {
+      "minutes": 22,
+      "books_read": 1
+    },
+    "2025-12-27": {
+      "minutes": 6,
+      "books_read": 1
+    },
+    "2026-01-02": {
+      "minutes": 87,
+      "books_read": 1
+    },
+    "2026-01-03": {
+      "minutes": 24,
+      "books_read": 1
+    },
+    "2026-01-05": {
+      "minutes": 55,
+      "books_read": 2
+    },
+    "2026-01-07": {
+      "minutes": 45,
+      "books_read": 2
+    },
+    "2026-01-12": {
+      "minutes": 35,
+      "books_read": 1
+    },
+    "2026-01-14": {
+      "minutes": 22,
+      "books_read": 1
+    },
+    "2026-01-15": {
+      "minutes": 106,
+      "books_read": 1
+    },
+    "2026-01-16": {
+      "minutes": 156,
+      "books_read": 1
+    },
+    "2026-01-18": {
+      "minutes": 46,
+      "books_read": 1
+    },
+    "2026-01-19": {
+      "minutes": 86,
+      "books_read": 1
+    },
+    "2026-01-20": {
+      "minutes": 83,
+      "books_read": 1
+    },
+    "2026-01-21": {
+      "minutes": 50,
+      "books_read": 1
+    },
+    "2026-01-22": {
+      "minutes": 5,
+      "books_read": 1
+    },
+    "2026-01-23": {
+      "minutes": 14,
+      "books_read": 1
+    },
+    "2026-01-25": {
+      "minutes": 36,
+      "books_read": 1
+    },
+    "2026-01-26": {
+      "minutes": 13,
+      "books_read": 1
+    },
+    "2026-01-28": {
+      "minutes": 47,
+      "books_read": 1
+    },
+    "2026-01-29": {
+      "minutes": 47,
+      "books_read": 1
+    },
+    "2026-01-30": {
+      "minutes": 23,
+      "books_read": 2
+    },
+    "2026-01-31": {
+      "minutes": 16,
+      "books_read": 1
+    },
+    "2026-02-02": {
+      "minutes": 102,
+      "books_read": 1
+    },
+    "2026-02-03": {
+      "minutes": 14,
+      "books_read": 1
+    },
+    "2026-02-04": {
+      "minutes": 111,
+      "books_read": 1
+    },
+    "2026-02-06": {
+      "minutes": 47,
+      "books_read": 1
+    },
+    "2026-02-09": {
+      "minutes": 133,
+      "books_read": 1
+    },
+    "2026-02-11": {
+      "minutes": 91,
+      "books_read": 2
+    },
+    "2026-02-12": {
+      "minutes": 15,
+      "books_read": 2
+    },
+    "2026-02-13": {
+      "minutes": 116,
+      "books_read": 1
+    },
+    "2026-02-14": {
+      "minutes": 31,
+      "books_read": 1
+    },
+    "2026-02-15": {
+      "minutes": 108,
+      "books_read": 1
+    },
+    "2026-02-16": {
+      "minutes": 18,
+      "books_read": 1
+    },
+    "2026-02-17": {
+      "minutes": 129,
+      "books_read": 2
+    },
+    "2026-02-18": {
+      "minutes": 54,
+      "books_read": 2
+    },
+    "2026-02-19": {
+      "minutes": 24,
+      "books_read": 2
+    },
+    "2026-02-21": {
+      "minutes": 53,
+      "books_read": 1
+    },
+    "2026-02-24": {
+      "minutes": 154,
+      "books_read": 2
+    },
+    "2026-02-25": {
+      "minutes": 95,
+      "books_read": 2
+    },
+    "2026-02-26": {
+      "minutes": 124,
+      "books_read": 1
+    },
+    "2026-02-28": {
+      "minutes": 146,
+      "books_read": 2
+    },
+    "2026-03-01": {
+      "minutes": 37,
+      "books_read": 2
+    },
+    "2026-03-02": {
+      "minutes": 11,
+      "books_read": 1
+    },
+    "2026-03-03": {
+      "minutes": 45,
+      "books_read": 2
+    },
+    "2026-03-05": {
+      "minutes": 53,
+      "books_read": 1
+    },
+    "2026-03-06": {
+      "minutes": 71,
+      "books_read": 1
+    },
+    "2026-03-07": {
+      "minutes": 14,
+      "books_read": 1
+    },
+    "2026-03-08": {
+      "minutes": 84,
+      "books_read": 1
+    },
+    "2026-03-10": {
+      "minutes": 33,
+      "books_read": 1
+    },
+    "2026-03-15": {
+      "minutes": 21,
+      "books_read": 2
+    },
+    "2026-03-16": {
+      "minutes": 15,
+      "books_read": 2
+    },
+    "2026-03-18": {
+      "minutes": 10,
+      "books_read": 2
+    },
+    "2026-03-19": {
+      "minutes": 8,
+      "books_read": 1
+    },
+    "2026-03-20": {
+      "minutes": 105,
+      "books_read": 1
+    },
+    "2026-03-21": {
+      "minutes": 11,
+      "books_read": 1
+    },
+    "2026-03-24": {
+      "minutes": 22,
+      "books_read": 2
+    },
+    "2026-03-26": {
+      "minutes": 127,
+      "books_read": 2
+    },
+    "2026-03-29": {
+      "minutes": 53,
+      "books_read": 2
+    },
+    "2026-03-30": {
+      "minutes": 52,
+      "books_read": 1
+    },
+    "2026-04-05": {
+      "minutes": 67,
+      "books_read": 2
+    },
+    "2026-04-07": {
+      "minutes": 114,
+      "books_read": 1
+    },
+    "2026-04-08": {
+      "minutes": 25,
+      "books_read": 1
+    },
+    "2026-04-10": {
+      "minutes": 31,
+      "books_read": 1
+    },
+    "2026-04-13": {
+      "minutes": 82,
+      "books_read": 1
+    },
+    "2026-04-16": {
+      "minutes": 8,
+      "books_read": 1
+    },
+    "2026-04-18": {
+      "minutes": 97,
+      "books_read": 1
+    },
+    "2026-04-19": {
+      "minutes": 91,
+      "books_read": 1
+    },
+    "2026-04-22": {
+      "minutes": 94,
+      "books_read": 1
+    },
+    "2026-04-24": {
+      "minutes": 25,
+      "books_read": 1
+    },
+    "2026-04-27": {
+      "minutes": 54,
+      "books_read": 1
+    },
+    "2026-04-29": {
+      "minutes": 76,
+      "books_read": 1
+    },
+    "2026-05-01": {
+      "minutes": 50,
+      "books_read": 1
+    },
+    "2026-05-02": {
+      "minutes": 11,
+      "books_read": 2
+    },
+    "2026-05-04": {
+      "minutes": 33,
+      "books_read": 1
+    },
+    "2026-05-05": {
+      "minutes": 18,
+      "books_read": 1
+    },
+    "2026-05-08": {
+      "minutes": 5,
+      "books_read": 2
+    },
+    "2026-05-09": {
+      "minutes": 81,
+      "books_read": 1
+    },
+    "2026-05-11": {
+      "minutes": 6,
+      "books_read": 1
+    },
+    "2026-05-12": {
+      "minutes": 28,
+      "books_read": 1
+    },
+    "2026-05-13": {
+      "minutes": 6,
+      "books_read": 2
+    },
+    "2026-05-15": {
+      "minutes": 45,
+      "books_read": 2
+    },
+    "2026-05-16": {
+      "minutes": 87,
+      "books_read": 1
+    },
+    "2026-05-17": {
+      "minutes": 65,
+      "books_read": 2
+    },
+    "2026-05-18": {
+      "minutes": 35,
+      "books_read": 1
+    },
+    "2026-05-19": {
+      "minutes": 28,
+      "books_read": 2
+    },
+    "2026-05-20": {
+      "minutes": 96,
+      "books_read": 1
+    },
+    "2026-05-21": {
+      "minutes": 33,
+      "books_read": 1
+    },
+    "2026-05-22": {
+      "minutes": 37,
+      "books_read": 1
+    },
+    "2026-05-23": {
+      "minutes": 64,
+      "books_read": 1
+    },
+    "2026-05-24": {
+      "minutes": 51,
+      "books_read": 2
+    },
+    "2026-05-25": {
+      "minutes": 16,
+      "books_read": 1
+    },
+    "2026-05-26": {
+      "minutes": 70,
+      "books_read": 2
+    },
+    "2026-05-27": {
+      "minutes": 20,
+      "books_read": 2
+    },
+    "2026-05-28": {
+      "minutes": 22,
+      "books_read": 1
+    },
+    "2026-05-29": {
+      "minutes": 33,
+      "books_read": 2
+    },
+    "2026-05-30": {
+      "minutes": 39,
+      "books_read": 2
+    },
+    "2026-05-31": {
+      "minutes": 65,
+      "books_read": 1
+    },
+    "2026-06-01": {
+      "minutes": 40,
+      "books_read": 1
+    },
+    "2026-06-02": {
+      "minutes": 15,
+      "books_read": 1
+    },
+    "2026-06-03": {
+      "minutes": 114,
+      "books_read": 1
+    },
+    "2026-06-04": {
+      "minutes": 40,
+      "books_read": 1
+    },
+    "2026-06-05": {
+      "minutes": 54,
+      "books_read": 2
+    }
+  },
+  "books_finished": [
+    {
+      "date": "2026-04-22",
+      "book_title": "活着"
+    },
+    {
+      "date": "2026-05-12",
+      "book_title": "百年孤独"
+    },
+    {
+      "date": "2026-01-05",
+      "book_title": "投资最重要的事"
+    },
+    {
+      "date": "2026-01-31",
+      "book_title": "原则"
+    },
+    {
+      "date": "2026-02-21",
+      "book_title": "刻意练习"
+    },
+    {
+      "date": "2026-02-16",
+      "book_title": "三体"
+    },
+    {
+      "date": "2026-01-12",
+      "book_title": "禅与摩托车维修艺术"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeRead Streak Tracker</title>
+<style>
+  :root { --green: #239a3b; --green-light: #c6e48b; --bg: #fafbfc; --card: #fff; --text: #2c3e50; --muted: #7f8c8d; --border: #e8eaed; --gold: #f39c12; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 32px 24px; color: var(--text); background: var(--bg); }
+  h1 { font-weight: 500; margin: 0 0 6px; }
+  .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  .controls { display: flex; gap: 14px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+  .controls label { font-size: 13px; color: var(--muted); }
+  .controls input[type=file] { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: var(--card); }
+  #status { color: var(--muted); font-size: 12px; margin-left: auto; }
+
+  .streaks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .streak-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; display: flex; align-items: center; gap: 20px; }
+  .streak-flame { font-size: 56px; line-height: 1; }
+  .streak-value { font-size: 42px; font-weight: 700; color: var(--green); line-height: 1; }
+  .streak-label { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  section { margin: 32px 0; }
+  h2 { font-weight: 500; margin: 0 0 16px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+  .achievements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ach { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; gap: 14px; align-items: center; transition: opacity 0.2s; }
+  .ach.locked { opacity: 0.4; }
+  .ach-icon { font-size: 32px; line-height: 1; flex-shrink: 0; }
+  .ach-name { font-weight: 600; font-size: 14px; }
+  .ach-desc { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .ach-progress { font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 600; }
+  .ach.locked .ach-progress { color: var(--muted); }
+
+  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .month { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .month-title { font-weight: 600; font-size: 13px; margin-bottom: 10px; color: var(--muted); }
+  .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .day-header { font-size: 9px; color: var(--muted); text-align: center; }
+  .day { aspect-ratio: 1; border-radius: 3px; background: #f1f3f5; font-size: 9px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .day.read-1 { background: var(--green-light); color: #2c3e50; }
+  .day.read-2 { background: #7bc96f; color: #fff; }
+  .day.read-3 { background: var(--green); color: #fff; }
+  .day.read-4 { background: #196127; color: #fff; }
+  .day.empty { background: transparent; }
+
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; text-align: center; }
+  footer a { color: var(--green); text-decoration: none; }
+
+  @media (max-width: 720px) { .streaks { grid-template-columns: 1fr; } .achievements { grid-template-columns: 1fr; } .months { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<h1>WeRead Streak Tracker</h1>
+<p class="subtitle">连续阅读追踪与月度成就。基于微信读书 Skill 输出数据。</p>
+
+<div class="controls">
+  <label>导入数据 <input type="file" id="dataFile" accept=".json"></label>
+  <span id="status"></span>
+</div>
+
+<div class="streaks">
+  <div class="streak-card">
+    <div class="streak-flame">🔥</div>
+    <div>
+      <div class="streak-value" id="currentStreak">0</div>
+      <div class="streak-label">当前连读 (天)</div>
+    </div>
+  </div>
+  <div class="streak-card">
+    <div class="streak-flame">🏆</div>
+    <div>
+      <div class="streak-value" id="longestStreak">0</div>
+      <div class="streak-label">历史最长 (天)</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>成就</h2>
+  <div class="achievements" id="achievements"></div>
+</section>
+
+<section>
+  <h2>月度阅读图</h2>
+  <div class="months" id="months"></div>
+</section>
+
+<footer>
+  Built on official WeRead Agent Skill ·
+  <a href="https://github.com/YunhaoDou/weread-streak-tracker">GitHub</a>
+</footer>
+
+<script>
+const ACHIEVEMENTS = [
+  { id: 'streak7',  icon: '🔥', name: '七日连读',  desc: '连续 7 天阅读',         target: 7,   metric: 'currentStreak' },
+  { id: 'streak30', icon: '🌟', name: '月度坚持',  desc: '连续 30 天阅读',        target: 30,  metric: 'currentStreak' },
+  { id: 'hours100', icon: '📚', name: '百小时俱乐部', desc: '累计阅读 100 小时',  target: 6000,metric: 'totalMinutes' },
+  { id: 'books5',   icon: '✅', name: '完成 5 本',   desc: '读完 5 本书',           target: 5,   metric: 'booksFinished' },
+  { id: 'deepday',  icon: '🎯', name: '深度阅读日', desc: '单日阅读超过 2 小时',  target: 120, metric: 'maxDayMinutes' },
+  { id: 'days100',  icon: '📅', name: '百日有书',   desc: '累计阅读天数 ≥ 100', target: 100, metric: 'totalReadingDays' },
+];
+
+function computeStats(daily, booksFinished) {
+  const dates = Object.keys(daily).filter(d => daily[d].minutes > 0).sort();
+  let totalMinutes = 0;
+  let maxDayMinutes = 0;
+  dates.forEach(d => {
+    totalMinutes += daily[d].minutes;
+    if (daily[d].minutes > maxDayMinutes) maxDayMinutes = daily[d].minutes;
+  });
+
+  // longest streak
+  let longest = 0, current = 0, prev = null;
+  for (const d of dates) {
+    const dt = new Date(d);
+    if (prev) {
+      const diff = (dt - prev) / 86400000;
+      if (diff === 1) current++;
+      else current = 1;
+    } else current = 1;
+    if (current > longest) longest = current;
+    prev = dt;
+  }
+
+  // current streak (counting back from today or latest reading day)
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  let currentStreak = 0;
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    if (daily[key] && daily[key].minutes > 0) {
+      currentStreak++;
+    } else if (i === 0) {
+      // allow grace: maybe today not yet read but yesterday counts
+      continue;
+    } else {
+      break;
+    }
+  }
+
+  return {
+    currentStreak,
+    longestStreak: longest,
+    totalMinutes,
+    maxDayMinutes,
+    totalReadingDays: dates.length,
+    booksFinished: (booksFinished || []).length,
+  };
+}
+
+function renderAchievements(stats) {
+  const html = ACHIEVEMENTS.map(a => {
+    const val = stats[a.metric] || 0;
+    const earned = val >= a.target;
+    const pctText = earned ? '已达成' : `${val} / ${a.target}`;
+    return `<div class="ach ${earned ? 'earned' : 'locked'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div>
+        <div class="ach-name">${a.name}</div>
+        <div class="ach-desc">${a.desc}</div>
+        <div class="ach-progress">${pctText}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('achievements').innerHTML = html;
+}
+
+function dayClass(mins) {
+  if (!mins) return '';
+  if (mins < 15) return 'read-1';
+  if (mins < 45) return 'read-2';
+  if (mins < 90) return 'read-3';
+  return 'read-4';
+}
+
+function renderMonths(daily) {
+  // Last 6 months from latest data
+  const dates = Object.keys(daily).sort();
+  if (dates.length === 0) return;
+  const latest = new Date(dates[dates.length - 1]);
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    const m = new Date(latest.getFullYear(), latest.getMonth() - i, 1);
+    months.push(m);
+  }
+
+  const html = months.map(m => {
+    const year = m.getFullYear();
+    const month = m.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDay = new Date(year, month, 1).getDay();
+
+    let cells = '';
+    ['日','一','二','三','四','五','六'].forEach(h => cells += `<div class="day-header">${h}</div>`);
+    for (let i = 0; i < firstDay; i++) cells += `<div class="day empty"></div>`;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const mins = daily[key]?.minutes || 0;
+      cells += `<div class="day ${dayClass(mins)}" title="${key}: ${mins} 分钟">${d}</div>`;
+    }
+    return `<div class="month">
+      <div class="month-title">${year} 年 ${month+1} 月</div>
+      <div class="calendar">${cells}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('months').innerHTML = html;
+}
+
+function render(data) {
+  const daily = data.daily_stats || {};
+  const booksFinished = data.books_finished || [];
+  const stats = computeStats(daily, booksFinished);
+
+  document.getElementById('currentStreak').textContent = stats.currentStreak;
+  document.getElementById('longestStreak').textContent = stats.longestStreak;
+  renderAchievements(stats);
+  renderMonths(daily);
+}
+
+document.getElementById('dataFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      render(JSON.parse(ev.target.result));
+      document.getElementById('status').textContent = file.name + ' 已加载';
+    } catch (err) {
+      document.getElementById('status').textContent = 'JSON 解析失败: ' + err.message;
+    }
+  };
+  reader.readAsText(file);
+});
+
+(async () => {
+  try {
+    const r = await fetch('sample-data.json');
+    if (!r.ok) throw new Error('fetch failed');
+    render(await r.json());
+    document.getElementById('status').textContent = 'sample-data.json 已加载';
+  } catch (e) {
+    document.getElementById('status').textContent = '未找到 sample-data.json,请导入数据';
+  }
+})();
+</script>
+
+</body>
+</html>
